@@ -1,4 +1,3 @@
-import React from 'react';
 import { looksData } from '../data/products';
 
 const ChooseYourLook = () => {

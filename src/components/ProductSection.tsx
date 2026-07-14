@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { productsData } from '../data/products';
 import { IoHeartOutline, IoStar, IoBagHandleOutline, IoArrowForward, IoArrowBack } from 'react-icons/io5';
 

@@ -1,4 +1,3 @@
-import React from 'react';
 import { IoSwapHorizontalOutline, IoDiamondOutline } from 'react-icons/io5';
 import { FaCertificate } from 'react-icons/fa';
 import { TbTruckDelivery } from 'react-icons/tb';
