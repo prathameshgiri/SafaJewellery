@@ -1,10 +1,87 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { Star, Heart, ShoppingCart, Filter, X, ChevronDown } from "lucide-react";
+import { Star, Heart, ShoppingCart, Filter, X, ChevronDown, ShoppingBag, ArrowLeft } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { cn } from "@/lib/utils";
 import { products as sharedProducts } from "../../shared/data";
+
+function ProductCard({ product }: { product: any }) {
+  const [isHovering, setIsHovering] = useState(false);
+  
+  return (
+    <Link to={`/product/${product.id}`} className="block">
+      <div
+        className="bg-white rounded-2xl border border-gray-200 p-3 flex flex-col group cursor-pointer hover:shadow-lg transition-all h-full"
+        onMouseEnter={() => setIsHovering(true)}
+        onMouseLeave={() => setIsHovering(false)}
+      >
+        <div className="relative rounded-xl overflow-hidden bg-gray-50 aspect-[4/5] mb-4">
+          <img
+            src={product.image}
+            alt={product.name}
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <button 
+            className="absolute top-3 right-3 p-1.5 text-gray-600 hover:text-red-500 transition-colors z-10"
+            onClick={(e) => e.preventDefault()}
+          >
+            <Heart className="w-5 h-5 stroke-[1.5]" />
+          </button>
+          <button 
+            className="absolute bottom-3 right-3 w-10 h-10 bg-[#1a1a1a] rounded-full flex items-center justify-center text-white hover:bg-[#333] transition-colors shadow-md z-10"
+            onClick={(e) => e.preventDefault()}
+          >
+            <ShoppingBag className="w-5 h-5 stroke-[1.5]" />
+          </button>
+        </div>
+
+        <div className="px-1 flex flex-col flex-grow">
+          <div className="flex justify-between items-start mb-2">
+            <h3 className="font-bold text-gray-900 text-[15px] leading-tight flex-1 pr-2 line-clamp-2">
+              {product.name}
+            </h3>
+            <div className="flex items-center gap-1 shrink-0">
+              <Star className="w-4 h-4 fill-[#d4a853] text-[#d4a853]" />
+              <span className="text-[13px] font-bold text-gray-800">{product.rating ? product.rating.toFixed(2) : "4.50"}</span>
+            </div>
+          </div>
+          
+          <div className="flex items-center gap-2 mb-4 mt-auto">
+            <span className="text-lg font-extrabold text-black">
+              Rs.{product.price}
+            </span>
+            <span className="text-sm text-gray-400 line-through">
+              Rs.{product.original}
+            </span>
+            {product.original && product.price && (
+              <span className="bg-[#1a1a1a] text-[#d4a853] text-[10px] font-bold px-2 py-0.5 rounded-sm">
+                {Math.round(((product.original - product.price) / product.original) * 100)}% OFF
+              </span>
+            )}
+          </div>
+
+          <hr className="border-gray-100 mb-4" />
+
+          <div className="grid grid-cols-2 gap-3 pb-1">
+            <button 
+              onClick={(e) => e.preventDefault()}
+              className="border border-[#1a1a1a] text-[#1a1a1a] font-semibold py-2.5 rounded-lg text-[13px] hover:bg-gray-100 transition-colors"
+            >
+              Add to Cart
+            </button>
+            <button 
+              onClick={(e) => e.preventDefault()}
+              className="bg-[#1a1a1a] text-white font-semibold py-2.5 rounded-lg text-[13px] hover:bg-[#333] transition-colors"
+            >
+              Buy Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </Link>
+  );
+}
 
 interface ShopProps {
   is1GramGoldRoute?: boolean;
@@ -90,130 +167,47 @@ export default function Shop({ is1GramGoldRoute }: ShopProps = {}) {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen flex flex-col bg-white">
       <Navigation />
 
-      {/* Breadcrumb */}
-      <div className="bg-gold-50 border-b border-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex items-center gap-2 text-sm">
-            <Link to="/" className="text-muted-foreground hover:text-primary">
-              Home
-            </Link>
-            <span className="text-muted-foreground">/</span>
-            <span className="text-foreground font-medium">{categoryName}</span>
-          </div>
+      {/* Breadcrumb / Back Link */}
+      <div className="bg-white border-b border-gray-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+          <Link to="/" className="inline-flex items-center gap-2 text-gray-500 hover:text-[#d4a853] transition-colors">
+            <ArrowLeft className="w-4 h-4" />
+            <span className="text-xs font-medium tracking-wide uppercase">Back to Home</span>
+          </Link>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="flex flex-col md:flex-row gap-8">
-          {/* Sidebar Filters */}
-          <div
-            className={cn(
-              "md:w-64 flex-shrink-0",
-              isFilterOpen
-                ? "fixed inset-0 z-40 bg-white md:relative md:bg-transparent md:inset-auto"
-                : "hidden md:block"
-            )}
-          >
-            {isFilterOpen && (
-              <div className="flex items-center justify-between p-4 md:hidden border-b border-border">
-                <h3 className="font-semibold text-foreground">Filters</h3>
-                <button
-                  onClick={() => setIsFilterOpen(false)}
-                  className="p-1 hover:bg-gray-100 rounded"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-            )}
-
-            <div className="p-4 md:p-0 space-y-6 md:sticky md:top-20">
-              {/* Price Filter */}
-              <div>
-                <h3 className="font-semibold text-foreground mb-4">Price</h3>
-                <div className="space-y-3">
-                  <div>
-                    <label className="text-sm text-muted-foreground">
-                      ₹{priceRange[0].toLocaleString()} - ₹
-                      {priceRange[1].toLocaleString()}
-                    </label>
-                    <input
-                      type="range"
-                      min="5000"
-                      max="100000"
-                      step="1000"
-                      value={priceRange[1]}
-                      onChange={(e) =>
-                        setPriceRange([priceRange[0], parseInt(e.target.value)])
-                      }
-                      className="w-full h-2 bg-gold-200 rounded-lg appearance-none cursor-pointer"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* Color Filter */}
-              <div>
-                <h3 className="font-semibold text-foreground mb-4">Color</h3>
-                <div className="space-y-2">
-                  {colors.map((color) => (
-                    <label key={color} className="flex items-center gap-3 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={selectedColors.includes(color)}
-                        onChange={() => toggleColor(color)}
-                        className="w-4 h-4 rounded border-border accent-primary"
-                      />
-                      <span className="text-sm text-muted-foreground">
-                        {color}
-                      </span>
-                    </label>
-                  ))}
-                </div>
-              </div>
-
-              {/* Material Filter */}
-              <div>
-                <h3 className="font-semibold text-foreground mb-4">Material</h3>
-                <div className="space-y-2">
-                  {materials.map((material) => (
-                    <label key={material} className="flex items-center gap-3 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={selectedMaterials.includes(material)}
-                        onChange={() => toggleMaterial(material)}
-                        className="w-4 h-4 rounded border-border accent-primary"
-                      />
-                      <span className="text-sm text-muted-foreground">
-                        {material}
-                      </span>
-                    </label>
-                  ))}
-                </div>
-              </div>
-
-              {/* Clear Filters */}
-              {(selectedColors.length > 0 ||
-                selectedMaterials.length > 0 ||
-                priceRange[1] !== 100000) && (
-                <button
-                  onClick={() => {
-                    setSelectedColors([]);
-                    setSelectedMaterials([]);
-                    setPriceRange([5000, 100000]);
-                  }}
-                  className="w-full px-4 py-2 border border-border text-foreground rounded-md hover:bg-gold-50 transition-colors text-sm font-medium"
-                >
-                  Clear Filters
-                </button>
-              )}
-            </div>
+      <main className="flex-grow">
+        {/* Edge-to-Edge Hero Banner */}
+        <div className="relative w-full h-[30vh] md:h-[40vh] flex flex-col items-center justify-center mb-12">
+          {/* Background Gradient */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#1c1915] via-[#12100e] to-[#0a0805]">
+            {/* Subtle gold ambient glow */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-3xl h-full bg-[#d4a853]/[0.08] rounded-full blur-[120px] pointer-events-none"></div>
           </div>
+          
+          <div className="relative z-10 text-center px-6 flex flex-col items-center w-full">
+            <div className="flex items-center justify-center gap-3 mb-4">
+              <div className="h-px w-12 bg-gradient-to-r from-transparent to-[#d4a853]/70"></div>
+              <span className="text-[#d4a853] tracking-[0.4em] text-xs md:text-sm font-medium uppercase">
+                Explore Our Collection
+              </span>
+              <div className="h-px w-12 bg-gradient-to-l from-transparent to-[#d4a853]/70"></div>
+            </div>
 
+            <h1 className="text-4xl md:text-5xl font-serif font-bold text-white tracking-wider">
+              {categoryName}
+            </h1>
+          </div>
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <div className="flex flex-col md:flex-row gap-8">
           {/* Products Section */}
-          <div className="flex-1">
+          <div className="flex-1 w-full">
             {/* Header with Sort */}
             <div className="flex items-center justify-between mb-8 gap-4">
               <div>
@@ -224,14 +218,6 @@ export default function Shop({ is1GramGoldRoute }: ShopProps = {}) {
               </div>
 
               <div className="flex items-center gap-3">
-                <button
-                  onClick={() => setIsFilterOpen(!isFilterOpen)}
-                  className="md:hidden flex items-center gap-2 px-4 py-2 border border-border rounded-md text-foreground hover:bg-gold-50 transition-colors"
-                >
-                  <Filter className="w-4 h-4" />
-                  Filters
-                </button>
-
                 <div className="relative">
                   <select
                     value={sortBy}
@@ -253,86 +239,7 @@ export default function Shop({ is1GramGoldRoute }: ShopProps = {}) {
             {filteredProducts.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {filteredProducts.map((product) => (
-                  <Link key={product.id} to={`/product/${product.id}`}>
-                    <div
-                      className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-lg transition-shadow group cursor-pointer"
-                      onMouseEnter={() => setIsHovering(product.id)}
-                      onMouseLeave={() => setIsHovering(null)}
-                    >
-                      {/* Image */}
-                      <div className="relative overflow-hidden bg-gray-100 h-80 sm:h-96">
-                        <img
-                          src={product.image}
-                          alt={product.name}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                        />
-                        <span className="absolute top-4 right-4 bg-primary text-primary-foreground text-xs font-bold px-3 py-1 rounded-full">
-                          {Math.round(
-                            ((product.original - product.price) /
-                              product.original) *
-                              100
-                          )}
-                          % off
-                        </span>
-
-                      </div>
-
-                      {/* Details */}
-                      <div className="p-4">
-                        <p className="text-xs text-muted-foreground mb-2">
-                          {product.material}
-                        </p>
-                        <h3 className="font-semibold text-foreground mb-2 line-clamp-2">
-                          {product.name}
-                        </h3>
-
-                        {/* Rating */}
-                        <div className="flex items-center gap-2 mb-3">
-                          <div className="flex gap-0.5">
-                            {[...Array(5)].map((_, i) => (
-                              <Star
-                                key={i}
-                                className={`w-4 h-4 ${
-                                  i < Math.floor(product.rating)
-                                    ? "fill-gold-400 text-gold-400"
-                                    : "text-gray-300"
-                                }`}
-                              />
-                            ))}
-                          </div>
-                          <span className="text-xs text-muted-foreground">
-                            ({product.reviews})
-                          </span>
-                        </div>
-
-                        {/* Price */}
-                        <div className="flex items-center gap-2">
-                          <span className="text-lg font-bold text-foreground">
-                            ₹{product.price.toLocaleString()}
-                          </span>
-                          <span className="text-sm text-muted-foreground line-through">
-                            ₹{product.original.toLocaleString()}
-                          </span>
-                        </div>
-
-                        {/* Actions */}
-                        <div className="flex gap-2 mt-4">
-                          <button 
-                            onClick={(e) => e.preventDefault()}
-                            className="flex-1 bg-primary text-primary-foreground py-2.5 rounded-lg text-sm font-semibold hover:opacity-90 transition-opacity"
-                          >
-                            Buy Now
-                          </button>
-                          <button 
-                            onClick={(e) => e.preventDefault()}
-                            className="flex-1 border border-primary text-primary py-2.5 rounded-lg text-sm font-semibold hover:bg-primary hover:text-primary-foreground transition-colors"
-                          >
-                            Add to Cart
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  </Link>
+                  <ProductCard key={product.id} product={product} />
                 ))}
               </div>
             ) : (
@@ -354,7 +261,8 @@ export default function Shop({ is1GramGoldRoute }: ShopProps = {}) {
             )}
           </div>
         </div>
-      </div>
+        </div>
+      </main>
 
       <Footer />
     </div>

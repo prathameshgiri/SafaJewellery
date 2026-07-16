@@ -60,16 +60,10 @@ export default function About() {
 
       {/* Hero Section */}
       <section className="relative py-24 md:py-32 overflow-hidden flex flex-col justify-center min-h-[40vh] md:min-h-[50vh]">
-        {/* Background Image & Overlays */}
-        <div className="absolute inset-0">
-          <img
-            src="https://images.unsplash.com/photo-1515562141207-6811bcb33338?q=80&w=2000&auto=format"
-            alt="Safa Jewellery Craftsmanship"
-            className="w-full h-full object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0a0805]/90 via-[#0a0805]/70 to-[#0f0c07]/95"></div>
+        {/* Background Gradient */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#1c1915] via-[#12100e] to-[#0a0805]">
           {/* Subtle gold ambient glow */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl h-full bg-[#d4a853]/[0.15] rounded-full blur-[120px] pointer-events-none"></div>
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-3xl h-full bg-[#d4a853]/[0.08] rounded-full blur-[120px] pointer-events-none"></div>
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 flex flex-col items-center">

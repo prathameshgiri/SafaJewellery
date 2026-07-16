@@ -161,7 +161,6 @@ export default function Footer() {
                   { to: "/", label: "Home" },
                   { to: "/about", label: "About Us" },
                   { to: "/collections", label: "Our Products" },
-                  { to: "/store-locator", label: "Store Locator" },
                   { to: "/contact", label: "Contact Us" },
                 ].map(({ to, label }) => (
                   <li key={to}>

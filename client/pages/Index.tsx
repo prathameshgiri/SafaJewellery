@@ -1,9 +1,10 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight, Star, Heart, ShoppingCart, ShoppingBag, Truck, Award, Lock, RefreshCcw, ArrowRight, ArrowLeft, Diamond, Sparkles, Gem } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { products, categories, occasions, testimonials } from "../../shared/data";
+import { products, categories, testimonials } from "../../shared/data";
+import { occasions } from "../../shared/occasions";
 
 function ProductCard({ product }: { product: any }) {
   const [isHovering, setIsHovering] = useState(false);
@@ -98,6 +99,56 @@ export default function Index() {
   const [isHovering, setIsHovering] = useState<string | null>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  const heroSlides = [
+    {
+      id: 1,
+      title: <>Fulfilling<br className="md:hidden" /> Your Golden<br className="md:hidden" /> Desires</>,
+      image: "/hero_necklace.png",
+      stats: [
+        { label: "GOLD RINGS", value: "2000+" },
+        { label: "EARRINGS", value: "3500+" },
+        { label: "PENDANTS", value: "1400+" },
+        { label: "NECKLACES", value: "1000+" },
+        { label: "CHAINS", value: "1500+" },
+        { label: "MANGALSUTRAS", value: "2000+" },
+      ]
+    },
+    {
+      id: 2,
+      title: <>Exclusive<br className="md:hidden" /> 1 Gram Gold<br className="md:hidden" /> Collection</>,
+      image: "/images/prod_necklace_1_1784224244561.png",
+      stats: [
+        { label: "NECKLACES", value: "500+" },
+        { label: "BANGLES", value: "800+" },
+        { label: "EARRINGS", value: "1200+" },
+        { label: "RINGS", value: "600+" },
+        { label: "CHAINS", value: "400+" },
+        { label: "PENDANTS", value: "700+" },
+      ]
+    },
+    {
+      id: 3,
+      title: <>Timeless<br className="md:hidden" /> Diamond<br className="md:hidden" /> Elegance</>,
+      image: "/images/category_necklaces_1784223954109.png",
+      stats: [
+        { label: "SOLITAIRES", value: "300+" },
+        { label: "RINGS", value: "900+" },
+        { label: "NECKLACES", value: "450+" },
+        { label: "EARRINGS", value: "1100+" },
+        { label: "BRACELETS", value: "600+" },
+        { label: "PENDANTS", value: "850+" },
+      ]
+    }
+  ];
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
+    }, 7000);
+    return () => clearInterval(timer);
+  }, []);
 
   const scrollCategories = (direction: 'left' | 'right') => {
     if (scrollContainerRef.current) {
@@ -187,77 +238,77 @@ export default function Index() {
     <div className="min-h-screen bg-background">
       <Navigation />
 
-      {/* Hero Banner Static */}
-      <section className="bg-black w-full min-h-[350px] flex flex-col md:flex-row items-center">
-        {/* Left Side: Image */}
-        <div className="w-full md:w-[35%] flex justify-center md:justify-end p-0 md:p-0 h-64 md:h-auto">
-          <img
-            src="/hero_necklace.png"
-            alt="Gold Necklace"
-            className="h-full md:h-[350px] w-auto object-contain object-center md:object-right"
-          />
-        </div>
-        
-        {/* Right Side: Content */}
-        <div className="w-full md:w-[65%] flex flex-col justify-center px-6 md:pl-12 md:pr-8 py-8 md:py-10 text-center md:text-left">
-          <h1 className="text-[28px] leading-tight md:text-[3rem] md:leading-tight font-sans font-light text-white mb-10 tracking-wider uppercase">
-            Fulfilling<br className="md:hidden" /> Your Golden<br className="md:hidden" /> Desires
-          </h1>
-          
-          <div className="grid grid-cols-2 gap-y-8 md:flex md:flex-nowrap md:items-center md:justify-start md:gap-6 mb-10 pb-10 border-b border-gray-800/80 w-full overflow-hidden md:overflow-visible px-4 md:px-0 mx-auto md:mx-0">
-            <div className="hidden md:block w-px h-12 bg-gray-800/80"></div>
-            
-            <div className="flex flex-col items-center md:flex-shrink-0">
-              <span className="text-gray-400 text-[10px] mb-2 tracking-widest md:tracking-[0.2em] uppercase text-center">GOLD RINGS</span>
-              <span className="text-[#d4a853] text-2xl font-light">2000+</span>
-            </div>
-            <div className="hidden md:block w-px h-12 bg-gray-800/80 flex-shrink-0"></div>
-            
-            <div className="flex flex-col items-center md:flex-shrink-0">
-              <span className="text-gray-400 text-[10px] mb-2 tracking-widest md:tracking-[0.2em] uppercase text-center">EARRINGS</span>
-              <span className="text-[#d4a853] text-2xl font-light">3500+</span>
-            </div>
-            <div className="hidden md:block w-px h-12 bg-gray-800/80 flex-shrink-0"></div>
-            
-            <div className="flex flex-col items-center md:flex-shrink-0">
-              <span className="text-gray-400 text-[10px] mb-2 tracking-widest md:tracking-[0.2em] uppercase text-center">PENDANTS</span>
-              <span className="text-[#d4a853] text-2xl font-light">1400+</span>
-            </div>
-            <div className="hidden md:block w-px h-12 bg-gray-800/80 flex-shrink-0"></div>
-            
-            <div className="flex flex-col items-center md:flex-shrink-0">
-              <span className="text-gray-400 text-[10px] mb-2 tracking-widest md:tracking-[0.2em] uppercase text-center">NECKLACES</span>
-              <span className="text-[#d4a853] text-2xl font-light">1000+</span>
-            </div>
-            <div className="hidden md:block w-px h-12 bg-gray-800/80 flex-shrink-0"></div>
-            
-            <div className="flex flex-col items-center md:flex-shrink-0">
-              <span className="text-gray-400 text-[10px] mb-2 tracking-widest md:tracking-[0.2em] uppercase text-center">CHAINS</span>
-              <span className="text-[#d4a853] text-2xl font-light">1500+</span>
-            </div>
-            <div className="hidden md:block w-px h-12 bg-gray-800/80 flex-shrink-0"></div>
-            
-            <div className="flex flex-col items-center md:flex-shrink-0">
-              <span className="text-gray-400 text-[10px] mb-2 tracking-widest md:tracking-[0.2em] uppercase text-center">MANGALSUTRAS</span>
-              <span className="text-[#d4a853] text-2xl font-light">2000+</span>
+      {/* Hero Banner Carousel */}
+      <section className="bg-black w-full h-[650px] md:h-[400px] relative overflow-hidden">
+        {heroSlides.map((slide, index) => (
+          <div 
+            key={slide.id}
+            className={`w-full flex flex-col md:flex-row items-center transition-all duration-1000 ease-in-out absolute inset-0 ${
+              index === currentSlide ? 'opacity-100 translate-x-0 z-10' : 'opacity-0 translate-x-12 z-0'
+            }`}
+          >
+            {/* Left Side: Image */}
+            <div className="w-full md:w-[35%] flex justify-center md:justify-end p-0 md:p-0 h-64 md:h-full mt-4 md:mt-0">
+              <img
+                src={slide.image}
+                alt="Jewellery"
+                className="h-full md:h-[350px] w-auto object-contain object-center md:object-right transition-transform duration-1000 ease-out hover:scale-105"
+              />
             </div>
             
-            <div className="hidden md:block w-px h-12 bg-gray-800/80"></div>
-          </div>
-          
-          <div className="flex flex-col md:flex-row flex-wrap items-center justify-center md:justify-start gap-4 md:gap-6 text-gray-300 text-[13px] md:ml-12">
-            <div className="flex items-center gap-2">
-              <RefreshCcw className="w-4 h-4 text-gray-400" /> <span className="font-light">14 days return</span>
-            </div>
-            <div className="hidden md:block w-px h-3 bg-gray-800"></div>
-            <div className="flex items-center gap-2">
-              <Truck className="w-4 h-4 text-gray-400" /> <span className="font-light">Free insured shipping</span>
-            </div>
-            <div className="hidden md:block w-px h-3 bg-gray-800"></div>
-            <div className="flex items-center gap-2">
-              <Award className="w-4 h-4 text-gray-400" /> <span className="font-light">Hallmark Jewellery</span>
+            {/* Right Side: Content */}
+            <div className="w-full md:w-[65%] flex flex-col justify-center px-6 md:pl-12 md:pr-8 py-4 md:py-10 text-center md:text-left h-full">
+              <h1 className="text-[28px] leading-tight md:text-[3rem] md:leading-tight font-sans font-light text-white mb-6 md:mb-10 tracking-wider uppercase">
+                {slide.title}
+              </h1>
+              
+              <div className="grid grid-cols-2 gap-y-6 md:flex md:flex-nowrap md:items-center md:justify-start md:gap-6 mb-6 md:mb-10 pb-6 md:pb-10 border-b border-gray-800/80 w-full overflow-hidden md:overflow-visible px-4 md:px-0 mx-auto md:mx-0">
+                <div className="hidden md:block w-px h-12 bg-gray-800/80"></div>
+                
+                {slide.stats.map((stat, i) => (
+                  <div key={i} className="flex items-center">
+                    <div className="flex flex-col items-center md:flex-shrink-0">
+                      <span className="text-gray-400 text-[10px] mb-2 tracking-widest md:tracking-[0.2em] uppercase text-center">{stat.label}</span>
+                      <span className="text-[#d4a853] text-xl md:text-2xl font-light">{stat.value}</span>
+                    </div>
+                    {i < slide.stats.length - 1 && (
+                      <div className="hidden md:block w-px h-12 bg-gray-800/80 flex-shrink-0 ml-6"></div>
+                    )}
+                  </div>
+                ))}
+                
+                <div className="hidden md:block w-px h-12 bg-gray-800/80 ml-6"></div>
+              </div>
+              
+              <div className="flex flex-col md:flex-row flex-wrap items-center justify-center md:justify-start gap-4 md:gap-6 text-gray-300 text-[13px] md:ml-12">
+                <div className="flex items-center gap-2">
+                  <RefreshCcw className="w-4 h-4 text-gray-400" /> <span className="font-light">14 days return</span>
+                </div>
+                <div className="hidden md:block w-px h-3 bg-gray-800"></div>
+                <div className="flex items-center gap-2">
+                  <Truck className="w-4 h-4 text-gray-400" /> <span className="font-light">Free insured shipping</span>
+                </div>
+                <div className="hidden md:block w-px h-3 bg-gray-800"></div>
+                <div className="flex items-center gap-2">
+                  <Award className="w-4 h-4 text-gray-400" /> <span className="font-light">Hallmark Jewellery</span>
+                </div>
+              </div>
             </div>
           </div>
+        ))}
+
+        {/* Carousel Indicators */}
+        <div className="absolute bottom-2 left-0 right-0 flex justify-center gap-3 z-20">
+          {heroSlides.map((_, idx) => (
+            <button
+              key={idx}
+              onClick={() => setCurrentSlide(idx)}
+              className={`h-2 rounded-full transition-all duration-300 ${
+                idx === currentSlide ? 'w-8 bg-[#d4a853]' : 'w-2 bg-gray-600 hover:bg-gray-400'
+              }`}
+              aria-label={`Go to slide ${idx + 1}`}
+            />
+          ))}
         </div>
       </section>
 
@@ -353,19 +404,17 @@ export default function Index() {
             </div>
           </div>
 
-          {/* Bento Grid Layout */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {/* Flex Row Layout */}
+          <div className="flex flex-col lg:flex-row gap-4 lg:gap-5">
             {occasions.map((occasion, index) => (
               <Link
                 key={occasion.name}
                 to={`/occasion/${occasion.name.toLowerCase()}`}
-                className={`group relative overflow-hidden rounded-2xl ${
-                  index === 0 ? 'lg:col-span-2 lg:row-span-2' : ''
+                className={`group relative overflow-hidden rounded-2xl w-full ${
+                  index === 0 ? 'lg:w-2/5' : 'lg:flex-1'
                 }`}
               >
-                <div className={`relative overflow-hidden ${
-                  index === 0 ? 'h-72 md:h-80 lg:h-[480px]' : 'h-72 md:h-80 lg:h-[230px]'
-                }`}>
+                <div className="relative overflow-hidden h-72 md:h-80 lg:h-[450px] w-full">
                   {/* Image */}
                   <img
                     src={occasion.image}

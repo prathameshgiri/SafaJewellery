@@ -20,6 +20,10 @@ import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import ForgotPassword from "./pages/ForgotPassword";
 import NotFound from "./pages/NotFound";
+import Occasions from "./pages/Occasions";
+import Occasion from "./pages/Occasion";
+import OneGramGold from "./pages/OneGramGold";
+import FAQ from "./pages/FAQ";
 
 import AdminLayout from "./components/admin/AdminLayout";
 import Dashboard from "./pages/admin/Dashboard";
@@ -50,10 +54,11 @@ const App = () => (
         <ScrollToTop />
         <Routes>
           <Route path="/" element={<Index />} />
-          <Route path="/1gramgold" element={<Shop is1GramGoldRoute={true} />} />
+          <Route path="/1gramgold" element={<OneGramGold />} />
           <Route path="/collections" element={<Shop />} />
           <Route path="/category/:category" element={<Shop />} />
-          <Route path="/occasion/:name" element={<NotFound />} />
+          <Route path="/occasion" element={<Occasions />} />
+          <Route path="/occasion/:name" element={<Occasion />} />
           <Route path="/product/:id" element={<Product />} />
           <Route path="/wishlist" element={<Wishlist />} />
           <Route path="/cart" element={<Cart />} />
@@ -64,7 +69,7 @@ const App = () => (
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
-          <Route path="/faq" element={<NotFound />} />
+          <Route path="/faq" element={<FAQ />} />
           <Route path="/track-order" element={<NotFound />} />
           <Route path="/privacy" element={<NotFound />} />
           <Route path="/terms" element={<NotFound />} />
